@@ -1,0 +1,516 @@
+/* Base layout */
+body {
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+  
+  .phone-frame {
+    width: 360px;
+    height: 720px;
+    border: 16px solid #333;
+    border-radius: 40px;
+    padding: 8px;
+    background-color: #000;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  header {
+    padding: 1rem;
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+  }
+  
+  main {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  
+  section {
+    display: none;
+  }
+  
+  section.active {
+    display: block;
+  }
+  
+  /* Bubbles */
+  .bubble {
+    background-color: #f0f0f0;
+    border-radius: 16px;
+    padding: 0.75rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+  }
+  
+  .bubble-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .bubble.half {
+    flex: 1 1 calc(50% - 0.375rem);
+  }
+  
+  .bubble.full {
+    width: 100%;
+  }
+  
+  .economy-toggle {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    background-color: #f0f0f0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .economy-toggle.active {
+    background-color: #4CAF50;
+    color: white;
+  }
+  
+  /* Sprinklers */
+  .sprinkler-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+   
+  /* Floating add button */
+  .add-button {
+    position: absolute;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 2rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    transition: background-color 0.3s ease;
+    display: none;
+  }
+  
+  /* Bottom nav */
+  .bottom-nav {
+    height: 60px;
+    background-color: #f9f9f9;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #ccc;
+  }
+  
+  .bottom-nav button {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .bottom-nav svg {
+    width: 24px;
+    height: 24px;
+    fill: #444;
+    transition: fill 0.2s ease, transform 0.2s ease;
+  }
+  
+  .bottom-nav button.selected svg {
+    fill: #4CAF50;
+    transform: scale(1.2);
+  }
+
+  .map-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+  }
+  
+  .map-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  
+  /* Sprinkler dots */
+  .sprinkler-dot {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid white;
+    box-shadow: 0 0 4px rgba(0,0,0,0.2);
+  }
+  
+  .sprinkler-dot.on {
+    background-color: #4CAF50;
+  }
+  
+  .sprinkler-dot.off {
+    background-color: #aaa;
+  }
+
+  
+/* Add Sprinkler form inputs */
+#add-sprinkler select {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+/* Add button */
+#submit-sprinkler {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  width: 100%;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#submit-sprinkler:hover {
+  background-color: #43a047;
+}
+
+.sprinkler-bubble {
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Help screen */
+canvas {
+  width: 100% !important;
+  height: 200px !important;
+  display: block;
+}
+
+
+/* Chat bubble wrapper */
+.chat-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Scrollable messages */
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Chat bubbles */
+.chat-bubble {
+  max-width: 80%;
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.chat-bubble.bot {
+  align-self: flex-start;
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background-color: #4CAF50;
+  color: white;
+}
+
+/* Chat input bar */
+.chat-input-wrapper {
+  position: absolute;
+  bottom: 72px; /* Above nav bar */
+  left: 0;
+  width: 100%;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-top: 1px solid #ccc;
+  z-index: 10;
+  display: none; /* only on help screen */
+}
+
+#chat-input {
+  width: 100%;
+  padding: 0.6rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  outline: none;
+}
+
+
+#sprinkler-settings h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #4CAF50;
+}
+
+#sprinkler-settings input[type="time"] {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.days-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.days-selector label {
+  background-color: #eee;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  user-select: none;
+}
+
+.days-selector input[type="checkbox"] {
+  display: none;
+}
+
+.days-selector input[type="checkbox"]:checked + label,
+.days-selector label:has(input[type="checkbox"]:checked) {
+  background-color: #4CAF50;
+  color: white;
+  font-weight: 500;
+}
+
+/* Start + End time layout */
+.bubble-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.bubble-row .bubble.half {
+  flex: 1 1 calc(50% - 0.375rem);
+}
+
+/* Time inputs */
+#sprinkler-settings input[type="time"] {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+/* Save button bubble styling */
+.save-bubble {
+  background-color: #4CAF50;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.save-bubble:hover {
+  background-color: #43a047;
+}
+
+.delete-bubble {
+  background-color: #f44336;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.delete-bubble:hover {
+  background-color: #d32f2f;
+}
+
+
+#sprinkler-settings input[type="text"] {
+  font-family: monospace;
+  text-align: center;
+}
+
+/* User position dot */
+.user-marker {
+  position: absolute;
+  top: 60%;
+  left: 25%;
+  width: 16px;
+  height: 16px;
+  background-color: #2196F3;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+/* Field of view cone */
+.user-fov {
+  position: absolute;
+  top: 60%;
+  left: 25%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at center, rgba(33,150,243,0.2) 0%, rgba(33,150,243,0) 70%);
+  border-radius: 50%;
+  clip-path: polygon(50% 50%, 0% 100%, 100% 100%);
+  transform: translate(-50%, -50%) rotate(-20deg);
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+.gear-button {
+  position: absolute;
+  top: 8rem;
+  right: 1rem;
+  width: 40px;
+  height: 40px;
+  background-color: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  padding: 6px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.gear-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: filter 0.2s ease;
+}
+
+.gear-button:hover{
+  background-color: #4CAF50;
+  
+}
+
+/* Invert colors on hover */
+.gear-button:hover img {
+  filter: invert(100%);
+}
+
+.zone-list .bubble {
+  margin-bottom: 1rem;
+}
+
+.sprinkler-status-wrapper {
+  position: relative;
+}
+
+.sprinkler-status-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 2px rgba(0,0,0,0.2);
+}
+
+.sprinkler-status-dot.on {
+  background-color: #4CAF50;
+}
+
+.sprinkler-status-dot.off {
+  background-color: #ccc;
+}
+
+#add-sprinkler input,
+#add-zone input,
+#zone-settings input,
+#sprinkler-settings input,
+#sprinkler-settings select,
+#zone-settings select,
+#graph-filters select {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+label.form-label {
+  color: #4CAF50 !important;
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  display: inline-block;
+}
+
+
+
+
